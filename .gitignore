@@ -15,5 +15,6 @@ vite.config.ts.timestamp-*
 
 # graphify local cache
 graphify-out/cache/
+graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
 # Playwright
 test-results
