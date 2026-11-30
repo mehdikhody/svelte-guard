@@ -1,4 +1,4 @@
-import type { Guard } from '$lib/index.js';
+import type { Guard } from '#lib';
 
 /**
  * The guard async function exists to validate auth requests

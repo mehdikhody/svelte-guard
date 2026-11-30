@@ -1,7 +1,7 @@
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import type { GlobFiles, GuardFile, Guards } from './types.js';
 import { LoadGuards } from './load-guard.js';
-import { error, redirect } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
 /**
  * Create the guard hook.
@@ -30,7 +30,7 @@ export const createGuardHook = (files: GlobFiles<unknown>): Handle => {
 		for (const guardId of routeGuards) {
 			const { guard } = guards[guardId];
 			if (!(await guard(event))) {
-				throw error(403, 'Forbidden');
+				error(403, 'Forbidden');
 			}
 		}
 

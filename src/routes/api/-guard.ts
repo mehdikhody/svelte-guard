@@ -1,4 +1,4 @@
-import type { Guard } from '$lib/index.js';
+import type { Guard } from '#lib';
 
 /**
  * This will guard this route and all of its children.
