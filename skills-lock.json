@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skills": {
+    "caveman": {
+      "source": "JuliusBrussee/caveman",
+      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "sourceType": "github",
+      "skillPath": "skills/caveman/SKILL.md",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31"
+    },
+    "caveman-commit": {
+      "source": "JuliusBrussee/caveman",
+      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+      "sourceType": "github",
+      "skillPath": "skills/caveman-commit/SKILL.md",
+      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86"
+    },
+    "setup-project": {
+      "source": "mehdikhody/skills",
+      "commit": "47630200590572aae44d383b68e9055fe8b3441e",
+      "sourceType": "github",
+      "skillPath": "skills/setup-project/SKILL.md",
+      "computedHash": "c4d080bccdacca8a398f30855c92e67a23daab702030e1167c4b4664b491ca01"
+    },
+    "setup-sveltekit": {
+      "source": "mehdikhody/skills",
+      "commit": "47630200590572aae44d383b68e9055fe8b3441e",
+      "sourceType": "github",
+      "skillPath": "skills/setup-sveltekit/SKILL.md",
+      "computedHash": "76c9e82c15147388e4e50f63df0c8f5a743ac15d1f30b1f446f94490f4151f55"
+    },
+    "standards": {
+      "source": "mehdikhody/skills",
+      "commit": "47630200590572aae44d383b68e9055fe8b3441e",
+      "sourceType": "github",
+      "skillPath": "skills/standards/SKILL.md",
+      "computedHash": "c84a5e4bbe2ae461ee9bf7876302c9cf6a33dedc9ff992df289a7ebfe0312bd0"
+    },
+    "svelte-standards": {
+      "source": "mehdikhody/skills",
+      "commit": "47630200590572aae44d383b68e9055fe8b3441e",
+      "sourceType": "github",
+      "skillPath": "skills/svelte-standards/SKILL.md",
+      "computedHash": "2b01810c391471aff3864544747d224aa329f67f0a5783c373b4672e7d1b78dc"
+    },
+    "sveltekit-standards": {
+      "source": "mehdikhody/skills",
+      "commit": "47630200590572aae44d383b68e9055fe8b3441e",
+      "sourceType": "github",
+      "skillPath": "skills/sveltekit-standards/SKILL.md",
+      "computedHash": "852ff8515dcbb405767b21706b1cbf5d737aea17e63171c8bdcfbe06b767f30a"
+    }
+  }
+}
