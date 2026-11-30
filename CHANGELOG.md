@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `onDeny` option for `createGuardHook`, to choose what a denied request gets (a redirect, a 401, a custom `Response`). The default is still a 403.
-- `Guard` takes an optional event type, so `Guard<RequestEvent>` from a route's `./$types` gives typed `params`.
+- Route-typed guards: `Guard<'/users/[id]'>` types `params` and `route.id` for every route the guard covers, autocompletes route ids, and rejects typos. A `RequestEvent` type from `./$types` works too.
 - `GuardHookOptions` type export.
 - A `default` export condition, so tools without Svelte support (plain Node, `tsx`, Vitest without the Svelte plugin) can resolve the package.
 
