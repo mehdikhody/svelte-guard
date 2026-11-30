@@ -22,7 +22,8 @@
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js"
+			"svelte": "./dist/index.js",
+			"default": "./dist/index.js"
 		}
 	},
 	"files": [
@@ -30,6 +31,7 @@
 		"!dist/**/*.test.*",
 		"!dist/**/*.spec.*"
 	],
+	"sideEffects": false,
 	"imports": {
 		"#lib": "./src/lib/index.ts",
 		"#lib/*": "./src/lib/*"
@@ -74,6 +76,6 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/mehdikhody/svelte-guard"
+		"url": "git+https://github.com/mehdikhody/svelte-guard.git"
 	}
 }
