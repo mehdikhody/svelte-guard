@@ -1,6 +1,5 @@
 import type { Guard } from '#lib';
+import type { RequestEvent } from './$types.js';
 
-export const guard: Guard = async (event) => {
-	const id = event.params.id;
-	return id === '43';
-};
+/** Runs after the /api guard; `params.id` is typed from the route. */
+export const guard: Guard<RequestEvent> = ({ params }) => params.id === '43';

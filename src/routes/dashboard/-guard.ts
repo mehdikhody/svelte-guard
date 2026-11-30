@@ -1,17 +1,7 @@
 import type { Guard } from '#lib';
+import { redirect } from '@sveltejs/kit';
 
-/**
- * The guard async function exists to validate auth requests
- * The 'reroute' variable can be modified at will
- *
- * Once the the function gets executed and returns a boolean value,
- * the hook will redirect, if needed, to the bellow provided reroute path
- */
-export const guard: Guard = async (/**event */) => {
-	// Implement database logic
-	const userHasAccess = true;
-
-	return userHasAccess;
+export const guard: Guard = ({ cookies }) => {
+	if (!cookies.get('session')) redirect(307, '/login');
+	return true;
 };
-
-export const reroute = '/';

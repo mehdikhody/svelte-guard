@@ -1,3 +1,2 @@
-<main>
-	<h1>Admin Dashboard!</h1>
-</main>
+<h1>Dashboard</h1>
+<p>You have a <code>session</code> cookie, so the guard let you in.</p>

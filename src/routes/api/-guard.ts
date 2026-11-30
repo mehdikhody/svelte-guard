@@ -1,16 +1,6 @@
 import type { Guard } from '#lib';
 
-/**
- * This will guard this route and all of its children.
- * It is a test guard, it will allow the access to the route
- * 50% of the time.
- */
+/** Guards /api and every route under it. */
 export const guard: Guard = ({ request }) => {
-	const header = request.headers.get('Authorization');
-	const token = 'xxxxxxxxxxxxxxxx';
-	if (!header || header !== `Bearer ${token}`) {
-		return false;
-	}
-
-	return true;
+	return request.headers.get('Authorization') === 'Bearer demo-token';
 };
