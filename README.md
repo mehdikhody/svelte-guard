@@ -89,7 +89,7 @@ In `hooks.server.ts`, use `createGuardHook` to register all guards via a glob im
 // src/hooks.server.ts
 import { createGuardHook } from 'svelte-guard';
 
-const guards = import.meta.glob('./routes/**/-guard.*');
+const guards = import.meta.glob('./routes/**/-guard.{ts,js}');
 
 export const handle = createGuardHook(guards);
 ```
@@ -139,7 +139,7 @@ Chain `svelte-guard` with other hooks using SvelteKit's sequence:
 import { sequence } from '@sveltejs/kit/hooks';
 import { createGuardHook } from 'svelte-guard';
 
-const guards = import.meta.glob('./routes/**/-guard.*');
+const guards = import.meta.glob('./routes/**/-guard.{ts,js}');
 const GuardHook = createGuardHook(guards);
 
 export const handle = sequence(OtherHook, GuardHook);

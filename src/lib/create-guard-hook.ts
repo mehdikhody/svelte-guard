@@ -3,13 +3,28 @@ import type { GlobFiles, GuardFile, Guards } from './types.js';
 import { LoadGuards } from './load-guard.js';
 import { error } from '@sveltejs/kit';
 
+/** A guard covers its own route and everything nested under it. */
+const covers = (guardId: string, routeId: string) =>
+	guardId === '/' || routeId === guardId || routeId.startsWith(`${guardId}/`);
+
 /**
  * Create the guard hook.
  * Guards will be loaded from the glob files and
  * will be executed before the route handler.
  */
 export const createGuardHook = (files: GlobFiles<unknown>): Handle => {
-	let guards: Guards = {};
+	let loading: Promise<Guards> | undefined;
+
+	/** Loads the guards once; a failed load is retried on the next request. */
+	const getGuards = () => {
+		loading ??= LoadGuards(files as GlobFiles<GuardFile>)
+			.then((guards) => Object.freeze(guards))
+			.catch((cause) => {
+				loading = undefined;
+				throw cause;
+			});
+		return loading;
+	};
 
 	/**
 	 * The guard handler.
@@ -17,18 +32,11 @@ export const createGuardHook = (files: GlobFiles<unknown>): Handle => {
 	 * and alowing or denying the access to the route.
 	 */
 	return async ({ event, resolve }) => {
-		if (Object.keys(guards).length === 0) {
-			guards = await LoadGuards(files as GlobFiles<GuardFile>);
-			guards = Object.freeze(guards);
-		}
-
+		const guards = await getGuards();
 		const routeId = event.route.id || '/';
-		const routeGuards = Object.keys(guards).filter((guardId) => {
-			return routeId.startsWith(guardId);
-		});
 
-		for (const guardId of routeGuards) {
-			const { guard } = guards[guardId];
+		for (const [guardId, { guard }] of Object.entries(guards)) {
+			if (!covers(guardId, routeId)) continue;
 			if (!(await guard(event))) {
 				error(403, 'Forbidden');
 			}
