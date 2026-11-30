@@ -15,3 +15,5 @@ vite.config.ts.timestamp-*
 
 # graphify local cache
 graphify-out/cache/
+# Playwright
+test-results
