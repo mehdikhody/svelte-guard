@@ -44,3 +44,37 @@ test('LoadGuards skips test files caught by the glob', async () => {
 	expect(await LoadGuards(files as any)).toEqual({});
 	expect(imported).toBe(false);
 });
+
+test('LoadGuards reads route ids from any glob prefix and file extension', async () => {
+	const guard = () => true;
+	const guards = await LoadGuards({
+		'./routes/a/-guard.js': async () => ({ guard }),
+		'/src/routes/b/c/-guard.ts': async () => ({ guard }),
+		'routes/(group)/[id]/-guard.mts': async () => ({ guard }),
+		'./routes/-guard.ts': async () => ({ guard })
+	} as any);
+	expect(Object.keys(guards)).toEqual(['/', '/a', '/b/c', '/(group)/[id]']);
+});
+
+test('LoadGuards uses the first routes directory in the path', async () => {
+	const guards = await LoadGuards({
+		'./routes/docs/routes/-guard.ts': async () => ({ guard: () => true })
+	} as any);
+	expect(Object.keys(guards)).toEqual(['/docs/routes']);
+});
+
+test('LoadGuards rejects a guard export that is not a function', async () => {
+	await expect(
+		LoadGuards({ 'routes/-guard.ts': async () => ({ guard: true }) } as any)
+	).rejects.toThrow('must export a `guard` function');
+});
+
+test('LoadGuards skips files that are not -guard files', async () => {
+	const files = {
+		'routes/a/-guard.d.ts': async () => ({}),
+		'routes/a/-guards.ts': async () => ({}),
+		'routes/a/my-guard.ts': async () => ({}),
+		'routes/a/-guard.svelte': async () => ({})
+	};
+	expect(await LoadGuards(files as any)).toEqual({});
+});
