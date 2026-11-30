@@ -38,10 +38,6 @@
 		"#lib": "./src/lib/index.ts",
 		"#lib/*": "./src/lib/*"
 	},
-	"peerDependencies": {
-		"@sveltejs/kit": "^3.0.0",
-		"svelte": "^5.0.0"
-	},
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
