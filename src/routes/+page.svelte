@@ -1,19 +1,17 @@
-<script lang="ts">
-	import { resolve } from '$app/paths';
-</script>
-
 <h1>svelte-guard demo</h1>
+<p>
+	Sign in as different users and try each page. Every rule below is one <code>-guard.ts</code> file.
+</p>
+
 <ul>
+	<li><strong>/login</strong>, guest only: signed-in users are sent on.</li>
+	<li><strong>/dashboard</strong>, <code>(app)</code> group: any signed-in user.</li>
+	<li><strong>/admin</strong>, role: Alice (owner) and Bob (admin).</li>
+	<li><strong>/admin/billing</strong>, stricter child guard: Alice (owner) only.</li>
+	<li><strong>/labs</strong>, <code>(beta)</code> feature flag: Alice and Carol.</li>
+	<li><strong>/users/[id]</strong>, ownership: that user, or an admin.</li>
 	<li>
-		<a href={resolve('/dashboard')}>/dashboard</a>: redirects to /login without a
-		<code>session</code> cookie
+		<strong>/api/**</strong>, bearer token: <code>read-token</code> or <code>write-token</code>.
 	</li>
-	<li><a href={resolve('/login')}>/login</a>: redirects to /dashboard once signed in</li>
-	<li>
-		<a href={resolve('/api/users')}>/api/users</a>: needs
-		<code>Authorization: Bearer demo-token</code>
-	</li>
-	<li>
-		<a href={resolve('/api/users/[id]', { id: '43' })}>/api/users/43</a>: same, and only user 43
-	</li>
+	<li><strong>DELETE /api/users/[id]</strong>, per method: <code>write-token</code> only.</li>
 </ul>
