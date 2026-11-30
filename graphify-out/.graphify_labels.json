@@ -1,0 +1,23 @@
+{
+  "0": "package.json",
+  "1": "index.ts",
+  "2": "devDependencies",
+  "3": "Svelte frontend standards",
+  "4": "SvelteGuard: Route Guards for SvelteKit",
+  "5": "compilerOptions",
+  "6": "Available Svelte MCP Tools:",
+  "7": "Setup SvelteKit",
+  "8": "scripts",
+  "9": "Setup project",
+  "10": "Architecture: strict layering",
+  "11": "author",
+  "12": "users/+server.ts",
+  "13": "app.d.ts",
+  "14": "CLAUDE.md",
+  "15": "bug_report.md",
+  "16": "feature_request.md",
+  "17": "[id]/+server.ts",
+  "18": "dashboard/+page.svelte",
+  "19": "login/+page.svelte",
+  "20": "routes/+page.svelte"
+}
