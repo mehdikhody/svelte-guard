@@ -90,15 +90,28 @@ export const guard: Guard = ({ request }) => {
 
 ### Typed route params
 
-`Guard` accepts the route's own `RequestEvent` from `./$types`, which types `params`. SvelteKit generates `RequestEvent` for routes that have a `+server` or `+page.server` file.
+Pass the guard's directory as a route id, and `params` and `route.id` are typed for the routes it covers. The id autocompletes, and a typo is a type error.
 
 ```ts
 // src/routes/users/[id]/-guard.ts
 import type { Guard } from 'svelte-guard';
-import type { RequestEvent } from './$types.js';
 
-export const guard: Guard<RequestEvent> = ({ params, locals }) => params.id === locals.user?.id;
+export const guard: Guard<'/users/[id]'> = ({ params, locals }) => params.id === locals.user?.id;
 ```
+
+A guard also covers nested routes, so its event is a union of those routes. Checking `route.id` narrows `params`:
+
+```ts
+// src/routes/projects/-guard.ts
+export const guard: Guard<'/projects'> = (event) => {
+	if (event.route.id === '/projects/[slug]') return canSee(event.locals.user, event.params.slug);
+	return !!event.locals.user;
+};
+```
+
+Use the full route id, including route groups: `Guard<'/(app)/admin'>`. Directories without `+` files, like a group that only holds a `-guard.ts`, work too. `Guard` with no argument, or `Guard<'/'>`, gets a plain `RequestEvent`. A `RequestEvent` type from `./$types` is also accepted.
+
+The route id has to be written out: SvelteKit only generates types for `+` files, so it can't infer them for a `-guard.ts` from its location. `locals` stays your global `App.Locals`. A parent guard always runs first, so a child guard can rely on its checks at runtime, but the type system doesn't know that (`locals.user` is still optional in the child).
 
 ## Options
 
@@ -139,12 +152,37 @@ export const handle = sequence(
 
 Guards only see requests that reach the SvelteKit server. Keep these cases in mind:
 
-- **Client-side navigation to pages without a server `load`.** If neither the page nor its layouts have a `+page.server.ts` / `+layout.server.ts` load, the browser navigates without asking the server, and the guard doesn't run. Give guarded pages a server load (even `export const load = () => ({})`) so every visit goes through the guard.
+- **Client-side navigation without a server `load`.** The browser only asks the server during a client-side navigation when a server `load` needs to run. Otherwise the guard never sees it. The simplest fix is a root `+layout.server.ts` that reads `url.pathname`, which makes it re-run on every navigation:
+
+  ```ts
+  // src/routes/+layout.server.ts
+  export const load = ({ locals, url }) => ({ user: locals.user, path: url.pathname });
+  ```
+
 - **Remote functions.** For a remote function call, `event.route.id` comes from a header the client sends, so a caller can make the request look like it belongs to an unguarded route. Every remote function must check auth itself. Guards can tell these requests apart with `event.isRemoteRequest`.
 - **Prerendered pages.** A page with `prerender = true` is rendered once at build time and served as a static file. Its guard runs only during the build, with no user's cookies or headers. Don't prerender guarded pages.
 - **Static sites.** `adapter-static` has no server at runtime, so guards can't protect anything. Use your host's access control instead.
 
 Guards work with every adapter that runs server code: `adapter-node`, Vercel, Netlify, Cloudflare and others. On edge runtimes, the guard code itself must avoid Node-only APIs.
+
+## Error pages
+
+A denial in the hook (`error()` from a guard or `onDeny`) happens before any route renders, so SvelteKit shows `src/error.html` instead of `+error.svelte`. A denied client-side navigation reloads the page and shows the same file. Add a `src/error.html` using `%sveltekit.status%` and `%sveltekit.error.message%` to style it. Redirects aren't affected.
+
+## Demo
+
+This repository's `src/routes` is a working example. Run `npm run dev` and sign in as different demo users:
+
+| Route                    | Guard pattern                                       |
+| ------------------------ | --------------------------------------------------- |
+| `/login`                 | guest only: signed-in users are redirected away     |
+| `/(app)/**`              | route group: any signed-in user                     |
+| `/admin`                 | role check                                          |
+| `/admin/billing`         | child guard stricter than its parent                |
+| `/(app)/(beta)/labs`     | feature flag on a group with no `+` files           |
+| `/users/[id]`            | ownership, with `Guard<'/(app)/users/[id]'>`        |
+| `/api/**`                | bearer token; `onDeny` answers 401 or 403 JSON      |
+| `DELETE /api/users/[id]` | per-method rule: only a write token may change data |
 
 ## VS Code tab labels
 
@@ -161,7 +199,13 @@ Every guard file is named `-guard.ts`. This setting labels editor tabs with the 
 
 ## Contributing
 
-Issues and pull requests are welcome on [GitHub](https://github.com/mehdikhody/svelte-guard). This repository is a SvelteKit app: the library lives in `src/lib`, and `src/routes` is a small demo. Run `npm run dev` for the demo, `npx vitest run` for the tests, and `npm run lint && npm run check` before opening a pull request.
+Issues and pull requests are welcome on [GitHub](https://github.com/mehdikhody/svelte-guard). This repository is a SvelteKit app: the library lives in `src/lib`, and `src/routes` is a small demo. Before opening a pull request, run:
+
+```bash
+npm run lint && npm run check   # formatting, lint, types (including the type tests)
+npm run test:unit -- --run     # unit tests
+npx playwright install chromium && npm run test:e2e   # end-to-end tests against the demo
+```
 
 ## License
 
