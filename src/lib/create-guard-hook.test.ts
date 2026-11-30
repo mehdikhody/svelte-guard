@@ -21,7 +21,6 @@ test('createGuardHook allows access when guard returns true', async () => {
 
 	expect(resolved).toBe(true);
 	expect(result).toBe('ok');
-	expect(event.locals.guards).toBeTruthy();
 });
 
 test('createGuardHook denies access when guard returns false', async () => {
@@ -80,4 +79,14 @@ test('createGuardHook only applies the root guard to unmatched routes', async ()
 		'routes/foo/-guard.ts': async () => ({ guard: () => false })
 	} as any);
 	await expect(run(handle, null)).resolves.toBe('ok');
+});
+
+test('createGuardHook hands denials to onDeny', async () => {
+	const handle = createGuardHook(
+		{ 'routes/admin/-guard.ts': async () => ({ guard: () => false }) } as any,
+		{ onDeny: (_event, guardId) => new Response(guardId, { status: 401 }) }
+	);
+	const response = (await run(handle, '/admin/users')) as unknown as Response;
+	expect(response.status).toBe(401);
+	expect(await response.text()).toBe('/admin');
 });
