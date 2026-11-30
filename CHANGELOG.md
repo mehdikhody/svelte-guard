@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-30
+
+### Changed
+
+- The package no longer declares `@sveltejs/kit` and `svelte` as peer dependencies, so npm doesn't check their versions at install time. SvelteKit 3 and Svelte 5 are still required.
+
 ## [2.0.0] - 2026-11-30
 
 ### Added
@@ -32,5 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guard files load once, even when there are none or when the first requests arrive at the same time.
 - Files the glob catches that aren't guards, such as `-guard.test.ts`, are skipped instead of imported on the server.
 
-[Unreleased]: https://github.com/mehdikhody/svelte-guard/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/mehdikhody/svelte-guard/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/mehdikhody/svelte-guard/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mehdikhody/svelte-guard/compare/v1.1.1...v2.0.0
